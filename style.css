@@ -1,0 +1,288 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: dynapuff, cursive;
+}
+
+body {
+    overflow: hidden;
+    width: 100vw;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(to bottom, #aa0000, #5f0000);
+    opacity: 1;
+    transition: opacity 0.5s ease;
+}
+
+body.fade-out {
+    opacity: 0;
+}
+
+@keyframes fadeIn {
+    to {
+        opacity: 1;
+    }
+}
+
+.container {
+    display: flex;
+    flex-direction: column;
+    text-align: center;
+    align-items: center;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+    max-width: 500px;
+    margin: 20px;
+}
+
+.container .tenor-gif-embed {
+    display:  center;
+    max-width: 200px;
+    animation: float 3s ease-in-out infinite;
+    transform: translateY(-10px);
+    align-items: center;
+    justify-content: center;
+}
+
+.tenor-gif-embed {
+    margin: 0 auto
+}
+
+@keyframes float {
+    0% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-15px);
+    }
+    100% {
+        transform: translateY(0);
+    }
+}
+
+.container .btn {
+    display:  flex;
+    justify-content: center;
+    gap: 25px;
+}
+
+.btn a {
+    text-decoration: none;
+    color: #ffffff;
+    background: #a70000;
+    padding: 10px 20px;
+    border-radius: 20px;
+    box-shadow: 0.5rem 1rem 3rem hsla(0, 0%, 0%, 0.3);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.btn a:first-child {
+    border: 2px solid #ffffff;
+}
+
+.btn a:hover {
+    transform: translateY(-3px);
+    box-shadow: 0.7rem 1.2rem 3.5rem hsla(0, 0%, 0%, 0.4);
+}
+
+.balao {
+    background-color: #a7000073;
+    padding: 15px 25px;
+    border-radius: 20px;
+    position: relative;
+    max-width: 350px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+.balao h1 {
+    font-size: 25px;
+    color: #ffffff;
+}
+
+.balao h2 {
+    font-size: 13px;
+    color: #ffffff;
+    margin-top: 10px;
+    margin-bottom: 14px;
+}
+
+.balao h3 {
+    font-size: 12px;
+    color: #ffffff;
+    margin-top: 10px;
+    margin-bottom: 14px;
+}
+
+.balao::after {
+    content: "";
+    position: absolute;
+    top: -15px;
+    left: 50%;
+    transform: translateX(-50%);
+
+    border-left: 15px solid transparent;
+    border-right: 15px solid transparent;
+    border-bottom: 15px solid rgba(0, 0, 0, 0.712);
+}
+
+#hearts-container {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: -1;
+}
+
+.heart {
+    position: absolute;
+    color: #ff4d6d;
+    font-size: 20px;
+    animation: cair linear forwards;
+}
+
+@keyframes cair {
+    from {
+        transform: translateY(-100px);
+        opacity: 1;
+    }
+
+    to {
+        transform: translateY(110vh);
+        opacity: 0;
+    }
+}
+
+input {
+    display: block;
+    margin: 10px auto;
+    padding: 10px;
+    border-radius: 10px;
+    border: 2px solid #ffffff;
+    font-size: 16px;
+
+    background-color: #a70000;
+    color: #ffffff;
+}
+
+button {
+        text-decoration: none;
+    color: #ffffff;
+    background: #a70000;
+    padding: 10px 20px;
+    border-radius: 20px;
+    box-shadow: 0.5rem 1rem 3rem hsla(0, 0%, 0%, 0.3);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0.7rem 1.2rem 3.5rem hsla(0, 0%, 0%, 0.4);
+}
+
+.sem-seta::after {
+    content: none;
+}
+
+input[type="date"], 
+input[type="time"] {
+    background-color: #990000;
+    color: #000000;
+    border: 2px solid #ffffff;
+}
+
+.campo-data {
+    position: relative;
+    width: 220px;
+    margin: 10px auto;
+}
+
+.campo-data span {
+    position: absolute;
+    left: 12px;
+    top: 12px;
+    color: #ffffff;
+    pointer-events: none;
+    z-index: 2;
+}
+
+.campo-data input {
+    width: 100%;
+    color: transparent;
+    background: #990000;
+}
+
+/* quando escolher, mostra a data/hora real */
+.campo-data input:valid {
+    color: rgb(255, 255, 255);
+}
+
+@media (min-width: 601px) {
+
+    input[type="date"]::before,
+    input[type="time"]::before {
+        content: "";
+        display: none;
+    }
+
+}
+
+@media (max-width: 600px) {
+
+    input[type="date"] {
+        color: transparent;
+    }
+
+    input[type="time"] {
+        color: transparent;
+    }
+
+    input[type="date"]::before {
+        content: "dd/mm/aaaa";
+        color: #000;
+        position: absolute;
+    }
+
+    input[type="time"]::before {
+        content: "--:--";
+        color: #000;
+        position: absolute;
+    }
+
+    input[type="date"]:valid,
+    input[type="time"]:valid {
+        color: #000;
+    }
+}
+
+.escolhas{
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+    gap:15px;
+    margin:20px;
+}
+
+.escolhas button{
+
+    border:none;
+    background:#990000;
+    padding:15px 25px;
+    border-radius:30px;
+    font-family:"DynaPuff";
+    cursor:pointer;
+    box-shadow:0 5px 15px rgba(0, 0, 0, 0.133);
+    transition:.2s;
+}
+
+.escolhas button:hover,
+.escolhas .selecionado{
+
+    background:#790000cb;
+    color:rgb(255, 255, 255);
+    transform:scale(1.05);
+
+}

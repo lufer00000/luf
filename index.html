@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DynaPuff:wght@400..700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <title>VAMOS SAIR????????</title>
+</head>
+
+<body>
+
+<div id="hearts-container"></div>
+
+<!-- TELA INICIAL -->
+<div id="inicio" class="container">
+
+    <div class="tenor-gif-embed"
+        data-postid="13087044236035160721"
+        data-share-method="host"
+        data-aspect-ratio="0.873016"
+        data-width="100%">
+    </div>
+
+    <div class="balao">
+        <h1>Você aceitaria sair comigo?</h1>
+
+        <div class="btn">
+            <a href="#" onclick="mostrarTela('sim')">Sim</a>
+            <a href="#" onclick="mostrarTela('nao')">Não</a>
+        </div>
+    </div>
+
+</div>
+
+<!-- TELA NÃO -->
+<div id="nao" class="container" style="display:none;">
+
+    <div class="tenor-gif-embed"
+        data-postid="10708284611264215060"
+        data-share-method="host"
+        data-aspect-ratio="1.3"
+        data-width="100%">
+    </div>
+
+    <div class="balao">
+        <h1>Você aceitaria sair comigo?</h1>
+
+        <div class="btn">
+            <a href="#" onclick="mostrarTela('sim')">Sim</a>
+            <a href="#" id="random-btn">Tem certeza?</a>
+        </div>
+    </div>
+
+</div>
+
+<!-- TELA SIM -->
+<div id="sim" class="container" style="display:none;">
+
+    <div class="tenor-gif-embed"
+        data-postid="16532097222650895810"
+        data-share-method="host"
+        data-aspect-ratio="1"
+        data-width="100%">
+    </div>
+
+    <div class="balao">
+        <h1>Você disse SIM?</h1>
+        <h2>Eu estava esperando você dizer não kkkk</h2>
+
+        <div class="btn">
+            <a href="#" onclick="mostrarTela('data')">Próximo 🖤</a>
+        </div>
+    </div>
+
+</div>
+
+<!-- TELA DATA -->
+<div id="data" class="container" style="display:none;">
+
+    <div class="balao sem-seta">
+        <h1>Quando vamos?</h1>
+
+        <div class="campo-data">
+    <span></span>
+    <input type="date" id="dataEscolhida">
+</div>
+
+<div class="campo-data">
+    <span></span>
+    <input type="time" id="hora">
+</div>
+
+        <div class="btn">
+            <a href="#" onclick="validarData()">Selecionar a data 🖤</a>
+        </div>
+
+        <p id="resultado"></p>
+    </div>
+
+</div>
+
+<div id="afim" class="container" style="display:none;">
+
+    <div class="balao sem-seta">
+
+        <h1>Tá afim do que?</h1>
+
+        <div class="escolhas">
+
+            <button onclick="escolher('🍔 Hambúrguer', this)">
+                🍔 Hambúrguer
+            </button>
+
+            <button onclick="escolher('🍣 Sushi', this)">
+                🍣 Sushi
+            </button>
+
+            <button onclick="escolher('🍝 Massas', this)">
+                🍝 Massas
+            </button>
+
+            <button onclick="escolher('🍕 Pizza', this)">
+                🍕 Pizza
+            </button>
+
+        </div>
+
+
+        <div class="btn">
+
+            <div class="btn">
+                <a href="#" id="botaoComida" onclick="irCinema()">
+                Escolhe primeiro ☝️
+                </a>
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<div id="cinema" class="container" style="display:none;">
+
+    <div class="balao sem-seta">
+
+        <h1>Depois da comida,<br>bora um cinema? 🎬</h1>
+
+        <div class="btn">
+
+            <a href="#" onclick="escolherCinema('Sim')">
+                Sim 🎬
+            </a>
+
+            <a href="#" onclick="escolherCinema('Não')">
+                Não 🖤
+            </a>
+
+        </div>
+
+    </div>
+
+</div>
+
+<div id="final" class="container" style="display:none;">
+
+    <div class="balao sem-seta">
+
+        <h1>Tô contigo, gatinha 🖤</h1>
+
+        <h2>Fica pronta que eu vou te buscar 🚗</h2>
+
+        <h3 id="resultadoComida"></h3>
+
+        <div class="btn">
+        <a href="#" onclick="enviarWhats()">
+            Voltar para o WhatsApp
+        </a>
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+function mostrarTela(id) {
+
+    document.getElementById('inicio').style.display = 'none';
+    document.getElementById('nao').style.display = 'none';
+    document.getElementById('sim').style.display = 'none';
+    document.getElementById('data').style.display = 'none';
+
+    document.getElementById(id).style.display = 'flex';
+
+    if (window.TenorEmbed) {
+        window.TenorEmbed.reload();
+    }
+}
+
+function confirmar() {
+
+    const data =
+        document.getElementById("dataEscolhida").value;
+
+    const hora =
+        document.getElementById("hora").value;
+
+    if (!data || !hora) {
+        alert("Escolha uma data e um horário!");
+        return;
+    }
+
+    document.getElementById("resultado").innerHTML =
+        `Perfeito! 🖤<br>Nos vemos em ${
+            data.split('-').reverse().join('/')
+        } às ${hora}`;
+}
+</script>
+
+<script src="https://tenor.com/embed.js"></script>
+<script src="script.js"></script>
+<script src="hearts.js"></script>
+
+</body>
+</html>
