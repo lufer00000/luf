@@ -109,22 +109,30 @@
 
         <div class="escolhas">
 
-            <button onclick="escolher('🍔 Hambúrguer', this)">
-                🍔 Hambúrguer
+            <button onclick="escolher('🍔 Lanche', this)">
+                🍔 Lanche
             </button>
 
             <button onclick="escolher('🍣 Sushi', this)">
                 🍣 Sushi
             </button>
 
-            <button onclick="escolher('🍝 Massas', this)">
-                🍝 Massas
+            <button onclick="escolher('🥟 Pastel', this)">
+                🥟 Pastel
             </button>
 
             <button onclick="escolher('🍕 Pizza', this)">
                 🍕 Pizza
             </button>
 
+        </div>
+
+        <div class="outra-comida">
+        <input
+        type="text"
+        id="outraComida"
+        placeholder="Ou escreva o que você quer comer 😋"
+        oninput="escolherOutraComida()">
         </div>
 
 
@@ -155,7 +163,7 @@
             </a>
 
             <a href="#" onclick="escolherCinema('Não')">
-                Não 🖤
+                Não 
             </a>
 
         </div>
@@ -179,6 +187,12 @@
             Voltar para o WhatsApp
         </a>
         </div>
+
+        <div class="reset-area">
+        <a href="#" onclick="resetarDados()" class="reset-btn">
+            Reset
+        </a>
+</div>
 
     </div>
 
@@ -222,6 +236,8 @@ function confirmar() {
 <script src="https://tenor.com/embed.js"></script>
 <script src="script.js"></script>
 <script src="hearts.js"></script>
+
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
 
 </body>
 </html>

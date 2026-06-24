@@ -81,18 +81,20 @@ function escolher(opcao, botao){
 
     escolhas = [opcao];
 
-
     document.querySelectorAll(".escolhas button")
     .forEach(btn => {
         btn.classList.remove("selecionado");
     });
 
-
     botao.classList.add("selecionado");
 
+    // limpa o campo personalizado
+    document.getElementById("outraComida").value = "";
 
-    // muda o botão quando escolher
-    document.getElementById("botaoComida").innerHTML = "Bora!";
+    document.getElementById("botaoComida").innerHTML =
+    "Bora!";
+
+    salvarDados();
 
 }
 
@@ -111,6 +113,8 @@ function mostrarTela(id) {
 
 
     if(id === "final") {
+
+        soltarConfetes();
 
         const data = document.getElementById("dataEscolhida").value;
         const hora = document.getElementById("hora").value;
@@ -161,6 +165,8 @@ function validarData(){
 
     mostrarTela('afim');
 
+    salvarDados();
+
 }
 
 let cinemaEscolhido = "";
@@ -172,13 +178,15 @@ function escolherCinema(opcao){
 
     mostrarTela('final');
 
+    salvarDados();
+
 }
 
 function irCinema(){
 
     if(escolhas.length === 0){
 
-        alert("Escolhe uma comida primeiro 🖤");
+        alert("Escolhe uma comida antes");
         return;
 
     }
@@ -192,27 +200,156 @@ function enviarWhats(){
     const data = document.getElementById("dataEscolhida").value;
     const hora = document.getElementById("hora").value;
 
+    const mensagem =
+`Nosso encontro
 
-    const mensagem = 
-    `Nosso encontro
+Data: ${data.split('-').reverse().join('/')}
+Horario: ${hora}
 
-    Data: ${data.split('-').reverse().join('/')}
-    Horario: ${hora}
+Comida:
+${escolhas.join("\n")}
 
-    Comida:
-    ${escolhas.join("\n")}
+Cinema:
+${cinemaEscolhido}`;
 
-    Cinema:
-    ${cinemaEscolhido}`;
+    const numero = "5515996941561";
 
+    const texto = encodeURIComponent(mensagem);
 
-    const numero = "15996941561";
+    // tenta abrir o app
+    window.location.href =
+        `whatsapp://send?phone=${numero}&text=${texto}`;
 
+    // se não abrir, vai para o WhatsApp Web
+    setTimeout(() => {
+        window.location.href =
+            `https://wa.me/${numero}?text=${texto}`;
+    }, 1500);
 
-    const link = 
-    `https://wa.me/${numero}?text=${encodeURIComponent(mensagem)}`;
+}
 
+function escolherOutraComida(){
 
-    window.open(link, "_blank");
+    const outro = document.getElementById("outraComida");
+        if (outro) outro.value = "";
 
+    if(valor !== ""){
+
+        escolhas = [valor];
+
+        document.querySelectorAll(".escolhas button")
+        .forEach(btn => {
+            btn.classList.remove("selecionado");
+        });
+
+        document.getElementById("botaoComida").innerHTML =
+        "Bora!";
+
+    } else {
+
+        escolhas = [];
+
+        document.getElementById("botaoComida").innerHTML =
+        "Escolhe primeiro ☝️";
+
+        salvarDados();
+
+    }
+}
+
+function soltarConfetes() {
+
+    const duration = 3000;
+    const end = Date.now() + duration;
+
+    (function frame() {
+
+        confetti({
+            particleCount: 4,
+            angle: 60,
+            spread: 70,
+            origin: { x: 0 }
+        });
+
+        confetti({
+            particleCount: 4,
+            angle: 120,
+            spread: 70,
+            origin: { x: 1 }
+        });
+
+        if (Date.now() < end) {
+            requestAnimationFrame(frame);
+        }
+
+    })();
+}
+
+function salvarDados(){
+    localStorage.setItem("data", document.getElementById("dataEscolhida")?.value || "");
+    localStorage.setItem("hora", document.getElementById("hora")?.value || "");
+    localStorage.setItem("comida", JSON.stringify(escolhas || []));
+    localStorage.setItem("cinema", cinemaEscolhido || "");
+}
+
+window.addEventListener("load", () => {
+
+    const data = localStorage.getItem("data");
+    const hora = localStorage.getItem("hora");
+    const comida = localStorage.getItem("comida");
+    const cinema = localStorage.getItem("cinema");
+
+    if (data) document.getElementById("dataEscolhida").value = data;
+    if (hora) document.getElementById("hora").value = hora;
+    if (comida) {
+    escolhas = JSON.parse(comida);
+
+    const botoes = document.querySelectorAll(".escolhas button");
+
+    botoes.forEach(btn => {
+        if (escolhas.includes(btn.textContent.trim())) {
+            btn.classList.add("selecionado");
+        }
+    });
+}
+    if (cinema) cinemaEscolhido = cinema;
+
+});
+
+function resetarDados(){
+
+    // limpa localStorage
+    localStorage.clear();
+
+    // limpa variáveis
+    escolhas = [];
+    cinemaEscolhido = "";
+
+    // limpa inputs
+    const data = document.getElementById("dataEscolhida");
+    const hora = document.getElementById("hora");
+    const outra = document.getElementById("outraComida");
+
+    if (data) data.value = "";
+    if (hora) hora.value = "";
+    if (outra) outra.value = "";
+
+    // remove seleção dos botões
+    document.querySelectorAll(".escolhas button")
+    .forEach(btn => {
+        btn.classList.remove("selecionado");
+    });
+
+    // reseta textos
+    const botao = document.getElementById("botaoComida");
+    if (botao) botao.innerHTML = "Escolhe primeiro ☝️";
+
+    const resultado = document.getElementById("resultado");
+    if (resultado) resultado.innerHTML = "";
+
+    const resultadoFinal = document.getElementById("resultadoComida");
+    if (resultadoFinal) resultadoFinal.innerHTML = "";
+
+    // volta pra primeira tela
+    mostrarTela("inicio");
 }
