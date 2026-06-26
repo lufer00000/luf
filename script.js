@@ -111,6 +111,8 @@ function mostrarTela(id) {
 
     document.getElementById(id).style.display = 'flex';
 
+    localStorage.setItem("telaAtual", id);
+
 
     if(id === "final") {
 
@@ -293,6 +295,7 @@ window.addEventListener("load", () => {
     const hora = localStorage.getItem("hora");
     const comida = localStorage.getItem("comida");
     const cinema = localStorage.getItem("cinema");
+    const tela = localStorage.getItem("telaAtual");
 
     if (data) document.getElementById("dataEscolhida").value = data;
     if (hora) document.getElementById("hora").value = hora;
