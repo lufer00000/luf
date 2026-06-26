@@ -231,30 +231,25 @@ ${cinemaEscolhido}`;
 function escolherOutraComida(){
 
     const outro = document.getElementById("outraComida");
-        if (outro) outro.value = "";
+    const valor = outro.value.trim();
 
     if(valor !== ""){
 
         escolhas = [valor];
 
         document.querySelectorAll(".escolhas button")
-        .forEach(btn => {
-            btn.classList.remove("selecionado");
-        });
+            .forEach(btn => btn.classList.remove("selecionado"));
 
-        document.getElementById("botaoComida").innerHTML =
-        "Bora!";
+        document.getElementById("botaoComida").innerHTML = "Bora!";
 
     } else {
 
         escolhas = [];
-
         document.getElementById("botaoComida").innerHTML =
-        "Escolhe primeiro ☝️";
-
-        salvarDados();
-
+            "Escolhe primeiro ☝️";
     }
+
+    salvarDados();
 }
 
 function soltarConfetes() {
